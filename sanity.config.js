@@ -1,4 +1,4 @@
-import {createAuthStore, defineConfig} from 'sanity'
+import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemas} from './schemas/schema'
@@ -9,9 +9,7 @@ export default defineConfig({
     title: "Endringslogg",
     projectId: "li581mqu",
     dataset: "production",
-    auth: createAuthStore({
-        projectId: "li581mqu",
-        dataset: "production",
+    auth: {
         redirectOnSingle: false,
         providers: [
             {
@@ -21,7 +19,7 @@ export default defineConfig({
                 "logo": "/static/nav-logo-sso.png",
             }
         ],
-    }),
+    },
     plugins: [
         structureTool({structure: structure}),
         visionTool(),
